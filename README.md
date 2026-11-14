@@ -122,11 +122,44 @@ We expect that the successful fourth down conversion rate will be greater for th
 - `report/` — Final report materials
 
 ## 8. Results: Answers to the Questions
-[Placeholder for results, charts, analysis, and answers to the research
-questions. To be completed in a later phase.]
+Question 1: How does the number of yards needed for a fourth down conversion affect the probability of converting?
+```
+Yards to Convert    Attempts    Conversion Rate (%)     95% Confidence Interval       
+1                   379         66.23                   61.44 to 71.01                
+2                   136         62.5                    54.26 to 70.74                
+3                   102         51.96                   42.1 to 61.82                 
+4                   82          57.32                   46.38 to 68.25                
+5                   50          50.0                    35.65 to 64.35                
+6                   39          33.33                   17.85 to 48.81                
+7                   19          36.84                   12.96 to 60.73                
+8                   27          29.63                   11.22 to 48.04                
+9                   11          9.09                    0 to 29.35                    
+10                  32          31.25                   14.27 to 48.23                
+11+                 58          24.14                   12.79 to 35.49                
+Total               935         54.97                   51.78 to 58.17                
+
+Linear best fit (1-10 yards)
+y = -4.8565 x + 71.0615
+    where x is distance needed to convert (yards)
+    and y is conversion rate (%)
+R-squared: 0.0573
+```
+<img width="640" height="480" alt="Question_1_graph" src="https://github.com/user-attachments/assets/0348b28c-9bbe-470e-8eb0-89806447cf27" />
 
 ## 9. Conclusions
-[Placeholder for conclusions, key findings, limitations, and future work.]
+Question 1: How does the number of yards needed for a fourth down conversion affect the probability of converting?
+
+**Interpretation and Key Findings:**
+Our results show that as the number of yards needed for a fourth down conversion increases, the probability of converting generally decreases linearly for 1 through 10 yards to go. The conversion rate is 66.23% for 1 yard to go, while the conversion rate is 36.84% for 7 yards to go. The linear best fit equation of y = -4.8565x + 71.0615 supports this. The R-squared value of 0.0573 indicates that the linear model accounts for 5.73% of the variation in individual fourth down conversion outcomes. The 95% confidence intervals generally become wider for distances with fewer attempts, meaning there is more uncertainty due to the smaller sample sizes. The 11+ yard attempts were not included in this linear trend, and give an average 24.14% chance of converting.
+
+**Conclusion:**
+Our data analysis indicates that the number of yards needed to convert on a fourth down does effect the probability of converting. Generally, the shorter the distance, the more likely it is to convert. Individual attempts may vary.
+
+**Limitations:**
+This analysis is based on data from the 2025-2026 NFL season, so it may not perfectly align with the 2026-2027 NFL season. The sample size of fourth down attempts generally decreases with distance, so the statistical confidence generally becomes less confidence with distance. Other unaccounted for factors may effect these probabilities, including field position, team performance, home field advantage, etc.
+
+**Future Work:**
+Future analysis could analyze the current NFL season data instead. Grouping multiple NFL seasons would increase statistical confidence, but make the results less relevant. We will investigate the effect of field position and home field advantage on fourth down conversion rates.
 
 ## 10. Actions That Need to Be Completed
 - [ ] Finalize the dataset and verify its quality.
