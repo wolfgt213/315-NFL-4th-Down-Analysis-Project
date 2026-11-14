@@ -129,7 +129,7 @@ We expect that the successful fourth down conversion rate will be greater for th
 **How to Run the Program and Reproduce the Results for Question 1**
 1. Clone or download the GitHub repository.
 2. Open the repository in VSCode. Note that the program was designed in Python version 3.12.0 and has not been tested in other versions. Python packages pandas, numpy, scipy, and matplotlib must be installed.
-3. Open the Question Work folder and run Question_1.py in the terminal.
+3. Open the terminal in the Question Work folder and run Question_1.py.
 
 ## 8. Results: Answers to the Questions
 Question 1: How does the number of yards needed for a fourth down conversion affect the probability of converting?
