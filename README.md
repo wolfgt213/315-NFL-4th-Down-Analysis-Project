@@ -118,10 +118,18 @@ We expect that the successful fourth down conversion rate will be greater for th
 
 ## 7. Project Structure
 - `README.md` — Project description and documentation
-- `data/` — Dataset or instructions for obtaining it
+- `play_by_play_2025.csv` — Dataset
 - `src/` — Python source code
 - `figures/` — Generated plots and visualizations
 - `report/` — Final report materials
+- `Question Work/Question_1.py` — Python file for answering Question 1
+- `Question Work/Question_2.py` — Python file for answering Question 2
+- `Question Work/Question_3.py` — Python file for answering Question 3
+
+**How to Run the Program and Reproduce the Results for Question 1**
+1. Clone or download the GitHub repository.
+2. Open the repository in VSCode. Note that the program was designed in Python version 3.12.0 and has not been tested in other versions. Python packages pandas, numpy, scipy, and matplotlib must be installed.
+3. Open the Question Work folder and run Question_1.py in the terminal.
 
 ## 8. Results: Answers to the Questions
 Question 1: How does the number of yards needed for a fourth down conversion affect the probability of converting?
