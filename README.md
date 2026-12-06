@@ -30,7 +30,7 @@
 
 ### Question 1: 
 - **Question:** How does the number of yards needed for a fourth down conversion affect the probability of having a successful fourth down conversion?
-- **Expected Answer:** We will plot distance needed for conversion on the x-axis (units of yards) against successful fourth down conversion probability on the y-axis (as a percentage). We will use data fitting to analyze this relationship. We generally expect the conversion success rate to increase as yards needed to convert decreases. We will calculate 95% confidence intervals for successful fourth down conversions at different distances to convert. Maybe 10: (0-1 yards, 1-4 yards, 4-9 yards, 9-16 yards, 16-25 yards, 25-36 yards, 36-49 yards, 49-64 yards, 64-81 yards, 81-100 yards)
+- **Expected Answer:** We will plot distance needed for conversion on the x-axis (units of yards) against successful fourth down conversion probability on the y-axis (as a percentage). We will use data fitting to analyze this relationship. We generally expect the conversion success rate to increase as yards needed to convert decreases. We will calculate 95% confidence intervals for successful fourth down conversions at different distances to convert. Maybe 5: ("4th and Inches" (<1 yard), "4th and Short" (1-<3 yards), "4th and Medium" (3-<7 yards), "4th and Long" (7-<15 yards), and "4th and Forever" (>15 yards).
 - **Potential Benefit:** This can help us determine that if you are closer to the yard to gain, that your chances of obtaining a new set of downs increases.
 
 ### Question 2: 
@@ -48,67 +48,128 @@
 
 ## 6. Implementation Details: Methods, Metrics, Tools, and Plots
 
-### Question 1: How does the number of yards needed for a fourth down conversion affect the probability of having a successful fourth down conversion?
+### Question 1: How does the number of yards needed for a fourth down conversion affect the probability of converting?
 **Method:**
-[Explain the steps and calculations needed to answer the question.]
+We used the NFLverse 2025-2026 season play-by-play dataset to analyze the applicable columns of yards needed to convert (ydstogo), successful fourth down conversions (fourth_down_converted), and failed fourth down conversions (fourth_down_failed). We filtered the dataset to only include fourth down attempts, then separated these based on the distance needed to convert. We individually analyzed the integer yards needed to convert for yards 1 through 10, and grouped all 11+ yard attempts. For each of these distances and for overall distances, we calculated 95% confidence intervals using the t-distribution and standard error of the mean. After some experimental analysis, we noticed that conversion probabilities generally followed a linear trend when 11+ yard attempts were excluded, so the linear best fit line was only applied to 1 through 10 yard attempts. We calculated the R-squared value to check the fitting of this linear trend. The program delivers the results as a graph, a table, and equations.
 
 **Metrics:**
-[List the numerical measurements or statistics you will calculate.]
+- Number of fourth down attempts for each chosen distance
+- Number of successful fourth down attempts for each chosen distance
+- Mean conversion rate for each chosen distance
+- 95% confidence interval for each conversion rate mean
+- Linear best fit equation for integer yards 1 through 10
+- R-squared value for the linear best fit
 
 **Python Tools and Packages:**
-[List the packages and functions you plan to use.]
+- Pandas for loading and filtering the dataset
+- NumPy for calculations and the linear best fit
+- SciPy for the t-distribution and standard error of the mean
+- Matplotlib for plotting
 
 **Visualization:**
-[Describe the plot or chart that will display the results.]
+We plotted the conversion rates on a graph. The x-axis is Distance needed to convert (yards). The y-axis is Fourth down conversion rate (%). Points are plotted for the mean rate of conversion for integer yard distances from 1 to 10, and one point for the mean of all 11+ yard attempts. Vertical lines represent each 95% confidence interval. The linear best fit applies to integer yards 1 through 10. A legend clarifies this. Additionally, the program produces a table with columns for Yards to Convert, Attempts, Conversion Rate (%), and 95% Confidence Interval. The rows include integer yards 1 through 10, 11+, and the total. Furthermore, the linear best fit equation is delivered with variables defined and an R-squared value.
 
 **Interpretation:**
-[Explain how the results will help answer the question.]
+The results are delivered as a graph, a table, and equations in Section 8. Our interpretation, conclusions, limitations, and future work are discussed in Section 9. In general, as the distance needed to convert a fourth down increases, the probability of converting decreases. For example, 1 yard needed to convert a fourth down has a mean conversion probability of 66.23%, while 7 yards needed to convert a fourth down has a mean conversion probability of 36.84%.
 
 ### Question 2: How does field position affect the probability of having a successful fourth down conversion?
 **Method:**
-[Describe your analysis procedure.]
+We will use the NFLverse 2025-2026 season play-by-play dataset to analyze the applicable columns including distance from the goal line (yardline_100), successful fourth down conversions (fourth_down_converted), and failed fourth down conversions (fourth_down_failed). Then we will calculate 95% confidence intervals at the various locations along the field. After inputting the data, we can use equations to find the appropriate data fitting method.
 
 **Metrics:**
-[List the measurements or statistics.]
+- Number of fourth downs attempted for each distance interval along the length of the field
+- Number of successful fourth down attempts for each chosen distance interval
+- Percentage of conversion success rate for each chosen distance interval
+- 95% confidence interval for each conversion success rate
 
 **Python Tools and Packages:**
-[List packages and functions.]
+- Pandas for data analysis
+- NumPy for calculations
+- SciPy for statistics
+- Matplotlib for plotting
 
 **Visualization:**
-[Describe the appropriate plots.]
+We will plot this data on a graph. The x-axis will be yards from the goal line. The y-axis will be conversion success rate (%). Error bars will indicate the 95% intervals of our chosen distance intervals. It will include an appropriate trendline.
 
 **Interpretation:**
-[Explain what the results could tell you.]
+We expect that the further from the goal line, the higher the chance of a conversion due to the expanded area that the defense needs to cover, while the closer to the goal line, the harder it is to accomplish a conversion.
 
 ### Question 3: How does home field advantage affect the probability of having a successful fourth down conversion?
 **Method:**
-[Describe your analysis procedure.]
+We will use the NFLverse 2025-2026 season play-by-play dataset to analyze the application columns including Possession (posteam), who the home team was (home_team), successful fourth down conversions (fourth_down_converted), and failed fourth down conversions (fourth_down_failed). We will then perform a Chi squared test to determine if the home field advantage for fourth down conversion rate is statistically significant,
 
 **Metrics:**
-[List the measurements or statistics.]
+- Who has possession of the ball
+- Who the home team is
+- Number of successful 4th down conversions
+- Chi squared test to see if statistically significant 
 
 **Python Tools and Packages:**
-[List packages and functions.]
+- Pandas for data analysis
+- NumPy for calculations
+- SciPy for statistics
+- Matplotlib for plotting
 
 **Visualization:**
-[Describe the appropriate plots.]
+A bar graph with two bars along the x-axis. One will represent the home teams, while the other represents the away teams. The y-axis will be successful fourth down conversion rate (as a percentage).
 
 **Interpretation:**
-[Explain what the results could tell you.]
+We expect that the successful fourth down conversion rate will be greater for the home team rather than the away team.
 
 ## 7. Project Structure
 - `README.md` — Project description and documentation
-- `data/` — Dataset or instructions for obtaining it
+- `play_by_play_2025.csv` — Dataset
 - `src/` — Python source code
 - `figures/` — Generated plots and visualizations
 - `report/` — Final report materials
+- `Question Work/Question_1.py` — Python file for answering Question 1
+- `Question Work/Question_2.py` — Python file for answering Question 2
+- `Question Work/Question_3.py` — Python file for answering Question 3
+
+**How to Run the Program and Reproduce the Results for Question 1**
+1. Clone or download the GitHub repository.
+2. Open the repository in VSCode. Note that the program was designed in Python version 3.12.0 and has not been tested in other versions. Python packages pandas, numpy, scipy, and matplotlib must be installed.
+3. Open the terminal in the Question Work folder and run Question_1.py.
 
 ## 8. Results: Answers to the Questions
-[Placeholder for results, charts, analysis, and answers to the research
-questions. To be completed in a later phase.]
+Question 1: How does the number of yards needed for a fourth down conversion affect the probability of converting?
+```
+Yards to Convert    Attempts    Conversion Rate (%)     95% Confidence Interval       
+1                   379         66.23                   61.44 to 71.01                
+2                   136         62.5                    54.26 to 70.74                
+3                   102         51.96                   42.1 to 61.82                 
+4                   82          57.32                   46.38 to 68.25                
+5                   50          50.0                    35.65 to 64.35                
+6                   39          33.33                   17.85 to 48.81                
+7                   19          36.84                   12.96 to 60.73                
+8                   27          29.63                   11.22 to 48.04                
+9                   11          9.09                    0 to 29.35                    
+10                  32          31.25                   14.27 to 48.23                
+11+                 58          24.14                   12.79 to 35.49                
+Total               935         54.97                   51.78 to 58.17                
+
+Linear best fit (1-10 yards)
+y = -4.8565 x + 71.0615
+    where x is distance needed to convert (yards)
+    and y is conversion rate (%)
+R-squared: 0.0573
+```
+<img width="640" height="480" alt="Question_1_graph" src="https://github.com/user-attachments/assets/0348b28c-9bbe-470e-8eb0-89806447cf27" />
 
 ## 9. Conclusions
-[Placeholder for conclusions, key findings, limitations, and future work.]
+Question 1: How does the number of yards needed for a fourth down conversion affect the probability of converting?
+
+**Interpretation and Key Findings:**
+Our results show that as the number of yards needed for a fourth down conversion increases, the probability of converting generally decreases linearly for 1 through 10 yards to go. The conversion rate is 66.23% for 1 yard to go, while the conversion rate is 36.84% for 7 yards to go. The linear best fit equation of y = -4.8565x + 71.0615 supports this. The R-squared value of 0.0573 indicates that the linear model accounts for 5.73% of the variation in individual fourth down conversion outcomes. The 95% confidence intervals generally become wider for distances with fewer attempts, meaning there is more uncertainty due to the smaller sample sizes. The 11+ yard attempts were not included in this linear trend, and give an average 24.14% chance of converting.
+
+**Conclusion:**
+Our data analysis indicates that the number of yards needed to convert on a fourth down does effect the probability of converting. Generally, the shorter the distance, the more likely it is to convert. Individual attempts may vary.
+
+**Limitations:**
+This analysis is based on data from the 2025-2026 NFL season, so it may not perfectly align with the 2026-2027 NFL season. The sample size of fourth down attempts generally decreases with distance, so the statistical confidence generally becomes less confidence with distance. Other unaccounted for factors may effect these probabilities, including field position, team performance, home field advantage, etc.
+
+**Future Work:**
+Future analysis could analyze the current NFL season data instead. Grouping multiple NFL seasons would increase statistical confidence, but make the results less relevant. We will investigate the effect of field position and home field advantage on fourth down conversion rates.
 
 ## 10. Actions That Need to Be Completed
 - [ ] Finalize the dataset and verify its quality.
