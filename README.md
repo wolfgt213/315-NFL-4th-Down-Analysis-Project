@@ -43,10 +43,7 @@
 - **Expected Answer:** We will make a bar graph with two bars on the x-axis. One bar will represent home teams, while the other bar will represent away teams. The y-axis will be successful fourth down conversion rate (as a percentage). We expect the successful fourth down conversion rate to be greater for the teams with the home field advantage. Additionally, we will use a chi-squared test to determine if the home field advantage for fourth down conversion rate is statistically significant.
 - **Potential Benefit:** This will help us determine if you're the home or away team influences the probability of a 4th down conversion.
 
-## 5. Introduction and Context
-
-
-## 6. Implementation Details: Methods, Metrics, Tools, and Plots
+## 5. Implementation Details: Methods, Metrics, Tools, and Plots
 
 ### Question 1: How does the number of yards needed for a fourth down conversion affect the probability of converting?
 **Method:**
@@ -116,7 +113,7 @@ A bar graph with two bars along the x-axis. One will represent the home teams, w
 **Interpretation:**
 We expect that the successful fourth down conversion rate will be greater for the home team rather than the away team.
 
-## 7. Project Structure
+## 6. Project Structure
 - `README.md` — Project description and documentation
 - `play_by_play_2025.csv` — Dataset
 - `src/` — Python source code
@@ -131,7 +128,7 @@ We expect that the successful fourth down conversion rate will be greater for th
 2. Open the repository in VSCode. Note that the program was designed in Python version 3.12.0 and has not been tested in other versions. Python packages pandas, numpy, scipy, and matplotlib must be installed.
 3. Open the terminal in the Question Work folder and run Question_1.py.
 
-## 8. Results: Answers to the Questions
+## 7. Results: Answers to the Questions
 Question 1: How does the number of yards needed for a fourth down conversion affect the probability of converting?
 ```
 Yards to Convert    Attempts    Conversion Rate (%)     95% Confidence Interval       
@@ -156,7 +153,25 @@ R-squared: 0.0573
 ```
 <img width="640" height="480" alt="Question_1_graph" src="https://github.com/user-attachments/assets/0348b28c-9bbe-470e-8eb0-89806447cf27" />
 
-## 9. Conclusions
+Question 2: How does field position affect the probability of having a successful fourth down conversion?
+```
+Fourth Down Conversion Results:
+
+distance_group  total_attempts  successful_conversions  success_percentage  lower_CI  upper_CI
+           0-1              33                    16.0               48.48     32.50     64.78
+           1-4              52                    35.0               67.31     53.76     78.48
+           4-9              65                    35.0               53.85     41.85     65.41
+          9-16              69                    39.0               56.52     44.79     67.57
+         16-25              75                    42.0               56.00     44.75     66.67
+         25-36             126                    62.0               49.21     40.63     57.83
+         36-49             226                   122.0               53.98     47.47     60.36
+         49-64             193                   108.0               55.96     48.91     62.78
+         64-81              83                    47.0               56.63     45.91     66.76
+        81-100              13                     8.0               61.54     35.52     82.29
+```
+<img width="640" height="480" alt="Queation_2_graph" src=/>
+
+## 8. Conclusions
 Question 1: How does the number of yards needed for a fourth down conversion affect the probability of converting?
 
 **Interpretation and Key Findings:**
@@ -171,21 +186,17 @@ This analysis is based on data from the 2025-2026 NFL season, so it may not perf
 **Future Work:**
 Future analysis could analyze the current NFL season data instead. Grouping multiple NFL seasons would increase statistical confidence, but make the results less relevant. We will investigate the effect of field position and home field advantage on fourth down conversion rates.
 
-## 10. Actions That Need to Be Completed
-- [ ] Finalize the dataset and verify its quality.
-- [ ] Complete data cleaning and preparation.
-- [ ] Implement the analysis methods.
-- [ ] Calculate the selected metrics.
-- [ ] Generate and interpret visualizations.
-- [ ] Answer each research question.
+## 9. Actions That Need to Be Completed
+- [x] Finalize the dataset and verify its quality.
+- [x] Complete data cleaning and preparation.
+- [x] Implement the analysis methods.
+- [x] Calculate the selected metrics.
+- [x] Generate and interpret visualizations.
+- [x] Answer each research question.
 - [ ] Complete the final presentation and live demonstration.
 - [ ] Complete the final report and source code.
 
-**Current Issues and Challenges:**
-[Describe outstanding problems, dependencies, or challenges for each
-incomplete task.]
-
-## 11. References and Source Files
+## 10. References and Source Files
 - Dataset source and URL: NFLverse [https://nflverse.nflverse.com/](https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2025.csv) 
 - [Research papers, articles, or documentation]
 - [Python library documentation]
