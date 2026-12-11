@@ -169,7 +169,7 @@ distance_group  total_attempts  successful_conversions  success_percentage  lowe
          64-81              83                    47.0               56.63     45.91     66.76
         81-100              13                     8.0               61.54     35.52     82.29
 ```
-<img width="640" height="480" alt="Queation_2_graph" src=/>
+<img width="1200" height="700" alt="Question 2 Response graph" src="https://github.com/user-attachments/assets/323ddd63-c84a-4d50-bf51-fdfda3face8b" />
 
 ## 8. Conclusions
 Question 1: How does the number of yards needed for a fourth down conversion affect the probability of converting?
@@ -185,6 +185,14 @@ This analysis is based on data from the 2025-2026 NFL season, so it may not perf
 
 **Future Work:**
 Future analysis could analyze the current NFL season data instead. Grouping multiple NFL seasons would increase statistical confidence, but make the results less relevant. We will investigate the effect of field position and home field advantage on fourth down conversion rates.
+
+Question 2: How does field position affect the probability of having a successful fourth down conversion?
+
+**Interpretation and Key Findings:**
+Our results show that the further away from the goal line the attempt is, the chance of a conversion generally goes up. The biggest jump in percentage occurs between to 0-1 interval and the 1-4 interval. This jump may be due to the increase of square yardage that the defense needs to cover increases between these 2 intervals. The linear best fit equation of y = 0.0326x + 54.8556 supports the upward trend of conversion for distance from the goal line. The confidence intervals decrease in size as distance from the goal line increases which provides a better understanding on if going for it will provide a successful conversion.
+
+**Limitations:**
+This analysis is based on data from the 2025-2026 NFL season, so it may not properly portray results for current seasons.
 
 ## 9. Actions That Need to Be Completed
 - [x] Finalize the dataset and verify its quality.
