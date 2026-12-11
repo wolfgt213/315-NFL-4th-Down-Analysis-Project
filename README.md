@@ -191,8 +191,14 @@ Question 2: How does field position affect the probability of having a successfu
 **Interpretation and Key Findings:**
 Our results show that the further away from the goal line the attempt is, the chance of a conversion generally goes up. The biggest jump in percentage occurs between to 0-1 interval and the 1-4 interval. This jump may be due to the increase of square yardage that the defense needs to cover increases between these 2 intervals. The linear best fit equation of y = 0.0326x + 54.8556 supports the upward trend of conversion for distance from the goal line. The confidence intervals decrease in size as distance from the goal line increases which provides a better understanding on if going for it will provide a successful conversion.
 
+**Conclusion:**
+Our data analysis indicates that the further from the goal line you are, the more likely you are to convert on fourth down, with our highest jump being between 0-1 and 1-4 yards from the goal line.
+
 **Limitations:**
 This analysis is based on data from the 2025-2026 NFL season, so it may not properly portray results for current seasons.
+
+**Future Work:**
+Future analysis could include the analysis on the current season, as well as seeing how different players or play styles affect the conversion rate.
 
 ## 9. Actions That Need to Be Completed
 - [x] Finalize the dataset and verify its quality.
