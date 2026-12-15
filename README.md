@@ -11,6 +11,9 @@
 PDF of slides
 [annotated-ENGR 315_ 4th Down Analysis (3).pdf](https://github.com/user-attachments/files/36359788/annotated-ENGR.315_.4th.Down.Analysis.3.pdf)
 
+PDF of Proposal
+[annotated-Computations%20Project%20Proposal%20Submission.pdf](https://github.com/user-attachments/files/36360135/annotated-Computations.20Project.20Proposal.20Submission.pdf)
+
 ## 2. Objective and Motivation
 ### Objective
 Our objective is to identify how specific factors such as distance, location on field, and home field advantage impact how teams perform on fourth downs.
