@@ -27,6 +27,8 @@ Our motivation comes from our shared passion for the game of football. In recent
 
 **Data Preparation:**
 
+Our dataset required some preparation due to the large file size. This preparation consisted of cutting down on unused data such at time in game, date of game, etc. 
+
 ## 4. Research Questions and Expected Answers
 
 ### Question 1: 
