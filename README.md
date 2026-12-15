@@ -10,9 +10,10 @@
 
 ## 2. Objective and Motivation
 ### Objective
-
+Our objective is to identify how specific factors such as distance, location on field, and home field advantage impact how teams perform on fourth downs.
 
 ### Motivation
+Our motivation comes from our shared passion for the game of football. In recent years, statistics has become a focalpoint for in game decision making, and as a team we wanted the task of analyzing game data in a way that gives us a better idea of what will happen as certain factors change. 
 
 ## 3. Dataset Description
 
@@ -40,7 +41,7 @@
 
 ### Question 3: 
 - **Question:** How does home field advantage affect the probability of having a successful fourth down conversion?
-- **Expected Answer:** We will make a bar graph with two bars on the x-axis. One bar will represent home teams, while the other bar will represent away teams. The y-axis will be successful fourth down conversion rate (as a percentage). We expect the successful fourth down conversion rate to be greater for the teams with the home field advantage. Additionally, we will use a chi-squared test to determine if the home field advantage for fourth down conversion rate is statistically significant.
+- **Expected Answer:** We will make a line graph. One line will represent home teams, while the other bar will represent away teams. The conversion rates will be broken up into 95% confidence intervals at each yard to go value (1-10, 11+). y-axis will be successful fourth down conversion rate (as a percentage). We expect the successful fourth down conversion rate to be greater for the teams with the home field advantage. Additionally, we will use a chi-squared test to determine if the home field advantage for fourth down conversion rate is statistically significant.
 - **Potential Benefit:** This will help us determine if you're the home or away team influences the probability of a 4th down conversion.
 
 ## 5. Implementation Details: Methods, Metrics, Tools, and Plots
@@ -108,7 +109,7 @@ We will use the NFLverse 2025-2026 season play-by-play dataset to analyze the ap
 - Matplotlib for plotting
 
 **Visualization:**
-A bar graph with two bars along the x-axis. One will represent the home teams, while the other represents the away teams. The y-axis will be successful fourth down conversion rate (as a percentage).
+A table containing general conversion rates, a graph with two lines depicting 95% confidience intervals for both home and away conversion rates at each given yardage along the x-axis.  The y-axis will be successful fourth down conversion rate (as a percentage).
 
 **Interpretation:**
 We expect that the successful fourth down conversion rate will be greater for the home team rather than the away team.
@@ -171,6 +172,38 @@ distance_group  total_attempts  successful_conversions  success_percentage  lowe
 ```
 <img width="1200" height="700" alt="Question 2 Response graph" src="https://github.com/user-attachments/assets/323ddd63-c84a-4d50-bf51-fdfda3face8b" />
 
+Question 3: How does home field advantage affect the probability of having a successful fourth down conversion?
+
+fourth_down_converted  0.0  1.0
+is_home                        
+False                  206  252
+True                   215  262
+
+Home conversion rate: 0.549266247379455
+Away conversion rate: 0.5502183406113537
+
+Chi-Square Statistic: 0.0
+p-value: 1.0
+Degrees of Freedom: 1
+
+Result: Not Statistically Significant. Cannot say that Home Field Advantage impacts the conversion rate.
+is_home        False  True 
+ydstogo_group              
+1                199    180
+2                 56     80
+3                 45     57
+4                 33     49
+5                 27     23
+6                 23     16
+7                 12      7
+8                 12     15
+9                  5      6
+10                16     16
+11                30     28
+
+<img width="640" height="480" alt="LEE Fig 1" src="https://github.com/user-attachments/assets/8210741a-8c25-4a12-a821-bf2a99f8fda5" />
+
+
 ## 8. Conclusions
 Question 1: How does the number of yards needed for a fourth down conversion affect the probability of converting?
 
@@ -200,6 +233,20 @@ This analysis is based on data from the 2025-2026 NFL season, so it may not prop
 **Future Work:**
 Future analysis could include the analysis on the current season, as well as seeing how different players or play styles affect the conversion rate.
 
+Question 3: How does home field advantage impact the probability of converting on 4th down?
+
+**Interpretation and Key Findings:**
+Our results show that the impact of home field advantage on conversion rates had no statistical significants in our data. The general rates were within a tenth of a percent (54.9% and 55.0 % Home and Away, respectively). Our P value was 1.0, demonstrating there was truly no statistically significant connection. Additionally, we found no clear trends as distance of attempt varied. 
+
+**Conclusion:**
+From our Chi Test of Independence and our examination of the conversions over distances, we conclude that home field advantage does not have a statistically significant impact in 4th down conversion rates. 
+
+**Limitations:**
+This analysis is based on data from the 2025-2026 NFL season, so it may not perfectly align with present day NFL trends. The sample size of fourth down attempts generally decreases with distance, so the statistical confidence generally becomes less confidence with distance. Other unaccounted for factors may effect these probabilities, including game context (weather, situation, etc.), specifics regarding the stadium and fanbase, and variations in the efficiency offenses work with. 
+
+**Future Work:**
+My first focus for future work would be to find more data to narrow 95% confidence windows to a reasonable window (roughly 10%). Addition of systems to account for how good the offense attempting the 4th down is, how strong of home field advantage comes with specific stadiums, or how certain game situations change the probability of outcomes would greatly improve the applicability of our model. 
+
 ## 9. Actions That Need to Be Completed
 - [x] Finalize the dataset and verify its quality.
 - [x] Complete data cleaning and preparation.
@@ -216,5 +263,10 @@ Future analysis could include the analysis on the current season, as well as see
 - [Python library documentation]
 - [Other relevant sources]
 
+#11 Individual Reflections
+
+Logan Eldredge: 
+
+I handled Question 3, which asked whether home field advantage affects fourth down conversion rate. I expected home teams to convert more often, but the rates were nearly identical: 54.9% at home and 55.0% away, with a chi-square p-value of 1.0. I was surprised the statistic came out as exactly 0.0 until I learned that SciPy applies a continuity correction to 2x2 tables, which drives it to zero when the difference is that small. I also learned that a null result takes as much care to explain as a positive one. A p-value of 1.0 doesn't prove home field advantage doesn't exist, only that we found no evidence of it in our data. An example of something I learned comes from building the `is_home` variable and defining an attempt as a converted or failed. This showed me how much of analysis is deciding what counts as an observation. I never realized just how much data could be collected in such a simple true/false format. I also saw how sample size limits conclusions. With roughly 460 attempts per group, our confidence intervals were too wide to detect anything but a large home field effect. In the future, I would use multiple seasons of data to tighten the confidence intervals and account for factors we left out, like offense quality, stadium, and game situation. I would also settle the definition of an attempt and the confidence interval method at the start so the code and write-up stayed consistent.
 
 
