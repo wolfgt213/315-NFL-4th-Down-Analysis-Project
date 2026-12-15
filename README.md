@@ -8,6 +8,9 @@
 - CJ Persico
 - Logan Eldredge
 
+PDF of slides
+[annotated-ENGR 315_ 4th Down Analysis (3).pdf](https://github.com/user-attachments/files/36359788/annotated-ENGR.315_.4th.Down.Analysis.3.pdf)
+
 ## 2. Objective and Motivation
 ### Objective
 Our objective is to identify how specific factors such as distance, location on field, and home field advantage impact how teams perform on fourth downs.
